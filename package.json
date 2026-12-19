@@ -1,0 +1,24 @@
+{
+  "name": "xmas-tree",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "dev:https": "vite --mode https --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "set-password": "node scripts/set-password.mjs",
+    "photos": "node scripts/prepare-photos.mjs",
+    "friend": "node scripts/friend.mjs"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "^1.4.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.2"
+  }
+}

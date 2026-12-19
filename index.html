@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#05060a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Merry Christmas</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305060a'/%3E%3Ctext x='50%25' y='54%25' font-size='44' text-anchor='middle' dominant-baseline='middle'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: radial-gradient(circle at 50% 45%, #0c0a16 0%, #05060a 58%, #000000 100%);
+        color: #ffd9e8;
+        font-family: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+        transition: opacity 0.45s ease, visibility 0.45s ease;
+      }
+      #boot-loader.is-done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .boot-star {
+        width: 32px;
+        height: 32px;
+        color: #ffe9b8;
+        filter: drop-shadow(0 0 12px rgba(255, 217, 232, 0.72));
+        animation: boot-pulse 1.8s ease-in-out infinite;
+      }
+      .boot-title {
+        font-size: 15px;
+        font-weight: 400;
+        letter-spacing: 0.14em;
+        color: rgba(255, 232, 242, 0.92);
+      }
+      .boot-bar-track {
+        width: min(210px, 56vw);
+        height: 3px;
+        border-radius: 999px;
+        background: rgba(255, 217, 232, 0.16);
+        overflow: hidden;
+      }
+      .boot-bar-fill {
+        width: 12%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #ff9fc2, #ffd9e8, #ffe9b8);
+        box-shadow: 0 0 10px rgba(255, 217, 232, 0.65);
+        transition: width 0.25s ease;
+      }
+      .boot-pct {
+        font-size: 11.5px;
+        letter-spacing: 0.08em;
+        color: rgba(255, 224, 238, 0.62);
+        font-variant-numeric: tabular-nums;
+      }
+      @keyframes boot-pulse {
+        0%, 100% { transform: scale(0.92); opacity: 0.82; }
+        50% { transform: scale(1.08); opacity: 1; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="boot-loader" role="status" aria-live="polite" aria-label="正在点亮圣诞树">
+      <svg class="boot-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.3 7.7L22 12l-7.7 2.3L12 22l-2.3-7.7L2 12l7.7-2.3L12 2z" />
+      </svg>
+      <div class="boot-title">正在点亮圣诞树…</div>
+      <div class="boot-bar-track"><div class="boot-bar-fill" id="boot-bar-fill"></div></div>
+      <div class="boot-pct" id="boot-pct">12%</div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
