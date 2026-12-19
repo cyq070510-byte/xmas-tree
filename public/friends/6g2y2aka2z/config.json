@@ -5,7 +5,7 @@
     "name": "PBKDF2",
     "hash": "SHA-256",
     "iterations": 310000,
-    "salt": "sVOpUBEGCDylTXsmaCX8Ig=="
+    "salt": "6gDJeF+qHluni20etYlqPw=="
   },
   "payload": "manifest.enc"
 }
