@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "cipher": "AES-GCM",
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 310000,
+    "salt": "ce0+CU9Zmr0K7QcTAoibvQ=="
+  },
+  "payload": "manifest.enc"
+}
